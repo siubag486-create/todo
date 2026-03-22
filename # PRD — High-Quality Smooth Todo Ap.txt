@@ -1,0 +1,160 @@
+# PRD — High-Quality Smooth Todo App (Vibe Coding Ready)
+
+## 0. Product Summary
+
+**Product Name (working):** FlowTodo  
+**Goal:**  
+사용자가 “생각 → 입력 → 실행 → 완료” 흐름을 끊김 없이 경험할 수 있는, 빠르고 부드러운 Todo 앱.
+
+**Core Principle:**  
+- 빠름 (Zero friction input)
+- 시각적으로 명확함
+- 매일 다시 열게 만드는 UX
+- AI 확장 가능 구조
+
+---
+
+## 1. Product Vision
+
+기존 Todo 앱의 문제:
+- 입력은 쉽지만 지속 사용이 어려움
+- 할 일이 많아질수록 overwhelm 발생
+- 우선순위 & 집중 흐름 부족
+
+이 앱의 방향:
+- 생각을 빠르게 저장
+- 오늘 해야 할 일만 강조
+- 작은 성취를 반복적으로 제공
+- 애니메이션과 인터랙션이 자연스럽게 연결됨
+
+---
+
+## 2. Target Users
+
+### Primary
+- 생산성 향상 원하는 학생 / 창업 준비자 / 개발자
+- 여러 프로젝트를 동시에 진행하는 사용자
+
+### Secondary
+- 간단하고 예쁜 task manager를 원하는 일반 사용자
+
+---
+
+## 3. Core Experience (UX Flow)
+
+1. 앱 열기
+2. 바로 입력 가능한 상태
+3. Enter → 즉시 추가 (애니메이션)
+4. 체크 → 부드럽게 완료 영역 이동
+5. 진행률 즉시 반영
+6. 오늘 남은 일만 집중 가능
+
+---
+
+## 4. Key Features (MVP)
+
+### 4.1 Task Management
+
+- Task 추가
+- Task 수정 (inline edit)
+- Task 삭제
+- 완료 체크
+
+Behavior:
+- Enter → 추가
+- Escape → 취소
+- Double click → edit mode
+
+---
+
+### 4.2 Task States
+
+- Active
+- Completed
+- Archived (optional future)
+
+Visual:
+- Completed = opacity 감소 + strike-through
+
+---
+
+### 4.3 Filters
+
+- All
+- Active
+- Completed
+- Today (핵심)
+
+---
+
+### 4.4 Priority System
+
+Levels:
+- High (red indicator)
+- Medium (yellow)
+- Low (gray)
+
+Sorting:
+- High → Medium → Low
+
+---
+
+### 4.5 Due Date
+
+- date picker
+- overdue highlight
+- “Due today” badge
+
+---
+
+### 4.6 Local Persistence
+
+- localStorage 사용
+- 앱 재접속 시 상태 복원
+
+---
+
+## 5. High-Quality UX Requirements
+
+### 5.1 Input Experience (Very Important)
+
+- 페이지 진입 즉시 input focus
+- 입력 latency 거의 0
+- Enter 즉시 추가 (애니메이션 150–200ms)
+
+---
+
+### 5.2 Smooth Interactions
+
+Required animations:
+
+| Action | Animation |
+|---|---|
+| Task add | fade + slide up |
+| Task complete | slide out → completed list |
+| Task delete | collapse height |
+| Filter change | gentle fade |
+
+Use:
+- Framer Motion
+
+---
+
+### 5.3 Drag & Drop Reordering
+
+- drag handle icon
+- reorder with smooth transition
+- touch support
+
+Library:
+- dnd-kit (recommended)
+
+---
+
+### 5.4 Progress Feedback
+
+Display:
+- progress bar (today completion)
+- completed count
+
+Example:
